@@ -24,8 +24,8 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Work Examples &amp; Architecture | Lucas Leung</title>
-    <meta name="description" content="Lifecycle marketing work examples by Lucas Leung: multi-persona onboarding architecture, CRM contact routing, Next Best Action segmentation, lifecycle emails, and product demo videos.">
+    <title>Growth Systems & Work Examples | Lucas Leung</title>
+    <meta name="description" content="B2B SaaS growth systems and lifecycle architecture by Lucas Leung: Next Best Action segmentation, multi-persona onboarding, CRM routing, conversion emails, and PLG enablement.">
     <link rel="canonical" href="https://lucasleung.me/samples">
     <script>
       if (window.location.pathname.endsWith('.html')) {
@@ -48,12 +48,12 @@
             --text-heading: #0f172a;
             --text-muted: #64748b;
             --border: #e2e8f0;
-            --nav-bg: rgba(255, 255, 255, 0.92);
+            --nav-bg: rgba(255, 255, 255, 0.9);
             --pill-bg: #eff6ff;
             --pill-text: #1d4ed8;
             --pill-border: #dbeafe;
             --accent: #60a5fa;
-            --shadow-card: 0 12px 24px rgba(15, 23, 42, 0.07);
+            --shadow-card: 0 12px 28px rgba(15, 23, 42, 0.06);
         }
 
         @media (prefers-color-scheme: dark) {
@@ -67,21 +67,26 @@
                 --text-heading: #f8fafc;
                 --text-muted: #94a3b8;
                 --border: #1e293b;
-                --nav-bg: rgba(15, 23, 42, 0.9);
+                --nav-bg: rgba(15, 23, 42, 0.88);
                 --pill-bg: rgba(59, 130, 246, 0.14);
                 --pill-text: #93c5fd;
                 --pill-border: rgba(59, 130, 246, 0.3);
-                --shadow-card: 0 12px 24px rgba(0, 0, 0, 0.35);
+                --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.38);
             }
         }
 
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: 'Inter', sans-serif;
-            line-height: 1.6;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.65;
             color: var(--text-main);
             margin: 0;
             background: var(--bg);
             scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
         }
 
         /* STICKY NAV BAR */
@@ -91,7 +96,7 @@
             position: sticky;
             top: 0;
             z-index: 1000;
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(12px);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -102,7 +107,7 @@
             flex-wrap: wrap;
             justify-content: center;
             align-items: center;
-            gap: 0.25rem 1.35rem;
+            gap: 0.25rem 1.4rem;
         }
         nav a {
             text-decoration: none;
@@ -117,27 +122,41 @@
         /* HEADER */
         header {
             background:
-                radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.28) 0%, rgba(99, 102, 241, 0.12) 38%, rgba(15, 23, 42, 0) 72%),
-                linear-gradient(180deg, #0f172a 0%, #0b1120 100%);
+                radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.32) 0%, rgba(99, 102, 241, 0.14) 38%, rgba(15, 23, 42, 0) 72%),
+                linear-gradient(180deg, #0f172a 0%, #090d16 100%);
             color: #ffffff;
-            padding: 3.25rem 1.5rem 2.75rem;
+            padding: 3.5rem 1.5rem 3rem;
             text-align: center;
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
+        .hero-eyebrow {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #93c5fd;
+            background: rgba(59, 130, 246, 0.14);
+            border: 1px solid rgba(96, 165, 250, 0.28);
+            padding: 0.3rem 0.85rem;
+            border-radius: 999px;
+            margin-bottom: 0.85rem;
+        }
         header h1 {
             margin: 0;
-            font-size: 2.15rem;
-            letter-spacing: -0.02em;
+            font-size: clamp(1.95rem, 3.8vw, 2.4rem);
+            letter-spacing: -0.025em;
+            line-height: 1.15;
         }
         header p {
             color: #cbd5e1;
-            max-width: 640px;
-            margin: 0.65rem auto 0;
+            max-width: 680px;
+            margin: 0.7rem auto 0;
             font-size: 1.02rem;
         }
 
-        .container { max-width: 1240px; margin: auto; padding: 1.5rem 1.5rem 3rem; }
-        section { padding: 2rem 0; }
+        .container { max-width: 1240px; margin: auto; padding: 1.75rem 1.5rem 3rem; }
+        section { padding: 1.5rem 0 2rem; }
 
         /* 2x2 GRID ON DESKTOP, 1x1 ON MOBILE */
         .samples-grid {
@@ -149,13 +168,13 @@
 
         .card {
             background: var(--surface);
-            padding: 1.65rem;
+            padding: 1.75rem;
             border-radius: 16px;
             border: 1px solid var(--border);
             margin-bottom: 0;
             display: flex;
             flex-direction: column;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
         .card:hover {
             transform: translateY(-3px);
@@ -163,7 +182,7 @@
         }
         .card-footer {
             margin-top: auto;
-            padding-top: 1rem;
+            padding-top: 1.1rem;
             text-align: right;
         }
 
@@ -171,28 +190,46 @@
             color: var(--primary);
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 0.08em;
             font-size: 0.75rem;
             margin-bottom: 4px;
         }
         .role {
-            font-size: 1.2rem;
+            font-size: 1.24rem;
             margin: 0;
             color: var(--text-heading);
             font-weight: 700;
             line-height: 1.3;
+            letter-spacing: -0.01em;
         }
         .card-desc {
             font-size: 0.92rem;
-            line-height: 1.55;
+            line-height: 1.58;
             margin: 0.7rem 0 0;
+        }
+
+        /* EXECUTIVE THESIS & IMPACT CALLOUT */
+        .impact-strip {
+            margin-top: 0.9rem;
+            padding: 0.75rem 0.95rem;
+            background: var(--surface-subtle);
+            border-left: 3px solid var(--primary);
+            border-radius: 0 10px 10px 0;
+            font-size: 0.84rem;
+            line-height: 1.5;
+        }
+        .impact-strip div + div {
+            margin-top: 0.3rem;
+        }
+        .impact-strip strong {
+            color: var(--text-heading);
         }
 
         .tag-row {
             display: flex;
             flex-wrap: wrap;
             gap: 6px;
-            margin-top: 0.85rem;
+            margin-top: 0.9rem;
         }
         .skill-pill {
             font-size: 0.74rem;
@@ -207,10 +244,10 @@
         /* PREVIEW FRAMES */
         .preview-frame {
             width: 100%;
-            height: 360px;
+            height: 350px;
             border: 1px solid var(--border);
             border-radius: 12px;
-            margin-top: 1.1rem;
+            margin-top: 1rem;
             background: #fafafb;
         }
 
@@ -221,8 +258,8 @@
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 0.5rem;
-            margin-top: 1.1rem;
-            padding: 0.55rem 0.8rem;
+            margin-top: 1rem;
+            padding: 0.55rem 0.85rem;
             background: var(--surface-subtle);
             border: 1px solid var(--border);
             border-radius: 12px 12px 0 0;
@@ -273,7 +310,7 @@
             font-family: inherit;
             font-size: 0.76rem;
             font-weight: 600;
-            padding: 0.36rem 0.7rem;
+            padding: 0.36rem 0.72rem;
             border-radius: 7px;
             cursor: pointer;
             transition: all 0.2s ease;
@@ -295,7 +332,7 @@
         }
         .email-frame {
             width: 100%;
-            height: 318px;
+            height: 310px;
             border: 1px solid var(--border);
             border-radius: 10px;
             background: #F8F9FB;
@@ -311,17 +348,17 @@
             display: grid;
             grid-template-columns: 1fr;
             gap: 0.9rem;
-            margin-top: 1.1rem;
+            margin-top: 1rem;
         }
         .video-item {
             display: grid;
-            grid-template-columns: 195px 1fr;
+            grid-template-columns: 1fr;
             gap: 0.85rem;
             align-items: center;
             background: var(--surface-subtle);
             border: 1px solid var(--border);
             border-radius: 12px;
-            padding: 0.65rem;
+            padding: 0.75rem;
         }
         .video-wrapper {
             position: relative;
@@ -342,15 +379,15 @@
         .video-title {
             font-weight: 700;
             color: var(--text-heading);
-            font-size: 0.88rem;
+            font-size: 0.9rem;
             margin: 0 0 0.25rem;
             line-height: 1.3;
         }
         .video-desc {
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             color: var(--text-main);
             margin: 0;
-            line-height: 1.4;
+            line-height: 1.45;
         }
 
         .btn {
@@ -358,7 +395,7 @@
             background: var(--primary);
             color: #ffffff;
             text-decoration: none;
-            padding: 0.58rem 1.15rem;
+            padding: 0.6rem 1.2rem;
             border-radius: 10px;
             font-weight: 600;
             font-size: 0.85rem;
@@ -369,20 +406,47 @@
             transform: translateY(-2px);
         }
 
+        /* BOTTOM EXECUTIVE CTA */
+        .cta-banner {
+            margin-top: 2.5rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem 1.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+        }
+        .cta-banner h2 {
+            margin: 0 0 0.3rem;
+            font-size: 1.25rem;
+            color: var(--text-heading);
+        }
+        .cta-banner p {
+            margin: 0;
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+        .cta-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
         footer {
             text-align: center;
-            padding: 2.75rem 1.5rem;
-            background: #0f172a;
+            padding: 2.5rem 1.5rem;
+            background: #090d16;
             color: #94a3b8;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
         }
 
         @media (max-width: 900px) {
             .samples-grid { grid-template-columns: 1fr; }
             .preview-frame { height: 320px; }
-        }
-        @media (max-width: 540px) {
-            .video-item { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -392,8 +456,8 @@
     <nav id="global-nav">
         <a href="/#summary" onclick="trackClick('Nav: Summary')">Summary</a>
         <a href="/#experience" onclick="trackClick('Nav: Experience')">Experience</a>
+        <a href="/#leadership" onclick="trackClick('Nav: Leadership')">Leadership</a>
         <a href="/#skills" onclick="trackClick('Nav: Skills')">Skills</a>
-        <a href="/#talents" onclick="trackClick('Nav: Strengths')">Strengths</a>
         <a href="/samples" onclick="trackClick('Nav: Work Examples')">Work Examples</a>
         <a href="/#contact" onclick="trackClick('Nav: Contact')">Contact</a>
     </nav>
@@ -416,8 +480,9 @@
 </script>
 
 <header>
-    <h1>Work Examples &amp; Architecture</h1>
-    <p>Selected lifecycle systems, CRM routing trees, Next Best Action segmentation, conversion emails, and product enablement demos.</p>
+    <span class="hero-eyebrow">Anonymized Architecture & Systems</span>
+    <h1>Growth Systems & Work Examples</h1>
+    <p>Selected lifecycle architectures, CRM decision trees, Next Best Action segmentation models, conversion flows, and PLG enablement assets.</p>
 </header>
 
 <div class="container">
@@ -426,21 +491,25 @@
 
             <!-- SAMPLE 01: BUNDLED LIFECYCLE, ROUTING & NBA ARCHITECTURE -->
             <div class="card">
-                <div class="company">Sample 01 • Lifecycle, CRM &amp; Revenue Architecture</div>
-                <div class="role">Onboarding Swimlanes, Routing &amp; Next Best Action Map</div>
-                <p class="card-desc">Bundled lifecycle architecture spanning multi-persona onboarding, CRM decision-tree routing, and a data-driven Next Best Action model pairing firmographics, product usage telemetry, and campaign response with ARR KPIs.</p>
+                <div class="company">System 01 • Revenue & Lifecycle Architecture</div>
+                <div class="role">Next Best Action Segmentation, Routing & Swimlanes</div>
+                <p class="card-desc">End-to-end lifecycle operating system connecting firmographic enrichment, product usage telemetry, and CRM routing logic to trigger persona-specific conversion and expansion plays.</p>
+                <div class="impact-strip">
+                    <div><strong>Strategic Thesis:</strong> Generic drip sequences stall activation; routing users by role and real-time product signals aligns messaging to immediate value moments.</div>
+                    <div><strong>Commercial Impact:</strong> Drove a <strong>+10% lift in activation rates</strong> and a <strong>+10% lift in SMB & Mid-Market ARR</strong>.</div>
+                </div>
                 <div class="tag-row">
                     <span class="skill-pill">Next Best Action (NBA)</span>
-                    <span class="skill-pill">Revenue &amp; ARR Attribution</span>
-                    <span class="skill-pill">Reverse Trial Logic</span>
+                    <span class="skill-pill">ARR Attribution</span>
+                    <span class="skill-pill">Reverse-Trial Routing</span>
                     <span class="skill-pill">Telemetry Segmentation</span>
                 </div>
 
                 <div>
                     <div class="sample-tabs" role="tablist" aria-label="Architecture Views">
-                        <button type="button" class="sample-tab active" data-arch="nba">1. Next Best Action Map</button>
-                        <button type="button" class="sample-tab" data-arch="swimlanes">2. Persona Swimlanes</button>
-                        <button type="button" class="sample-tab" data-arch="routing">3. Contact Routing</button>
+                        <button type="button" class="sample-tab active" role="tab" aria-selected="true" data-arch="nba">1. Next Best Action Map</button>
+                        <button type="button" class="sample-tab" role="tab" aria-selected="false" data-arch="swimlanes">2. Persona Swimlanes</button>
+                        <button type="button" class="sample-tab" role="tab" aria-selected="false" data-arch="routing">3. Contact Routing</button>
                     </div>
                 </div>
 
@@ -468,18 +537,22 @@
 
             <!-- SAMPLE 02: LIFECYCLE EMAIL EXECUTION -->
             <div class="card" id="email-sample">
-                <div class="company">Sample 02 • Lifecycle Conversion &amp; Promotional Email</div>
-                <div class="role">Cart Abandonment Touch 2: Org Admin Upgrade Offer</div>
-                <p class="card-desc">Responsive, dark-mode-compatible lifecycle email (anonymized for portfolio display) triggered for Organization Admins who initiated checkout without completing an upgrade, pairing feature value reinforcement with a time-bound 25% offer.</p>
+                <div class="company">System 02 • Self-Serve Conversion & Checkout Recovery</div>
+                <div class="role">Cart Abandonment Touch 2: Org Admin Upgrade Flow</div>
+                <p class="card-desc">Behavioral recovery touchpoint triggered for Organization Admins who abandon self-serve checkout, combining multi-seat ROI reinforcement with a time-bound 25% upgrade incentive.</p>
+                <div class="impact-strip">
+                    <div><strong>Strategic Thesis:</strong> Admin buyers stall at checkout over team adoption risk rather than price; pairing social proof with urgency recaptures high-intent pipeline.</div>
+                    <div><strong>System Design:</strong> Modular, dark-mode-ready HTML engineered for dynamic seat-tier personalization and zero-friction mobile checkout.</div>
+                </div>
                 <div class="tag-row">
-                    <span class="skill-pill">Cart Abandonment Flow</span>
-                    <span class="skill-pill">Lifecycle Email Architecture</span>
-                    <span class="skill-pill">Responsive &amp; Dark Mode HTML</span>
-                    <span class="skill-pill">Self-Serve Conversion</span>
+                    <span class="skill-pill">Checkout Recovery</span>
+                    <span class="skill-pill">Admin Buyer Persona</span>
+                    <span class="skill-pill">Self-Serve Monetization</span>
+                    <span class="skill-pill">Responsive Dark-Mode HTML</span>
                 </div>
 
                 <div class="email-toolbar">
-                    <div class="email-meta"><strong>Segment:</strong> Org Admin &nbsp;•&nbsp; <strong>Touch:</strong> #2</div>
+                    <div class="email-meta"><strong>Segment:</strong> Org Admin  •  <strong>Touch:</strong> #2</div>
                     <div class="viewport-toggle" role="group" aria-label="Email Preview Viewport">
                         <button type="button" class="vp-btn active" data-vp="desktop">Desktop</button>
                         <button type="button" class="vp-btn" data-vp="mobile">Mobile</button>
@@ -496,43 +569,47 @@
 
             <!-- SAMPLE 03: PRODUCT DEMO VIDEOS -->
             <div class="card" id="demo-videos">
-                <div class="company">Sample 03 • Desktop &amp; Persona Video Enablement</div>
-                <div class="role">Product Demo Videos &amp; Persona Walkthroughs</div>
-                <p class="card-desc">Scripted, recorded, and produced product walkthroughs embedded into lifecycle onboarding tracks to accelerate Day 1–3 activation, showcase dynamic features, and tailor value propositions to specific buyer personas.</p>
+                <div class="company">System 03 • PLG Activation & Persona Enablement</div>
+                <div class="role">Self-Serve Onboarding & Role-Based Demo Tracks</div>
+                <p class="card-desc">Role-tailored product walkthroughs embedded inside Day 1–3 onboarding sequences and landing pages to compress time-to-first-value and accelerate multi-seat team rollouts.</p>
+                <div class="impact-strip">
+                    <div><strong>Strategic Thesis:</strong> Showing a prospect their exact functional workflow (e.g., Recruiting) outperforms generic feature tours in driving early habit formation.</div>
+                    <div><strong>System Role:</strong> Serves as the core mid-funnel conversion asset across paid social, lifecycle nurture, and sales-assist handoffs.</div>
+                </div>
                 <div class="tag-row">
-                    <span class="skill-pill">Product Storytelling</span>
-                    <span class="skill-pill">Trial Activation</span>
-                    <span class="skill-pill">Persona Messaging</span>
+                    <span class="skill-pill">PLG Activation</span>
+                    <span class="skill-pill">Persona Positioning</span>
                     <span class="skill-pill">Self-Serve Enablement</span>
+                    <span class="skill-pill">Mid-Funnel Conversion</span>
                 </div>
 
                 <div>
                     <div class="sample-tabs" role="tablist" aria-label="Product Walkthrough Videos">
-                        <button type="button" class="sample-tab active" data-video="setup">1. Full Product &amp; Team Setup</button>
-                        <button type="button" class="sample-tab" data-video="recruiting">2. Recruiting Persona Workflow</button>
+                        <button type="button" class="sample-tab active" role="tab" aria-selected="true" data-video="setup">1. Workspace & Team Rollout</button>
+                        <button type="button" class="sample-tab" role="tab" aria-selected="false" data-video="recruiting">2. Recruiting Persona Track</button>
                     </div>
                 </div>
 
                 <div class="sample-pane active" id="video-setup">
-                    <div class="video-item" style="grid-template-columns: 1fr; margin-top: 1.1rem;">
+                    <div class="video-item" style="margin-top: 1rem;">
                         <div class="video-wrapper">
                             <iframe src="https://drive.google.com/file/d/1mbOLiHgTDMhVGAzCjBP9RDXmUBwH-QxX/preview" title="Full Product & Team Onboarding Walkthrough" allow="autoplay; fullscreen" allowfullscreen></iframe>
                         </div>
                         <div>
-                            <div class="video-title">End-to-End Product &amp; Team Setup Walkthrough</div>
-                            <p class="video-desc">Full onboarding tour covering workspace setup, dynamic fill-in fields, inline search recall, bulk imports, and team member role provisioning.</p>
+                            <div class="video-title">End-to-End Workspace & Team Rollout</div>
+                            <p class="video-desc">Structured activation tour guiding new admins through workspace setup, dynamic variables, bulk library imports, and team seat provisioning.</p>
                         </div>
                     </div>
                 </div>
 
                 <div class="sample-pane" id="video-recruiting">
-                    <div class="video-item" style="grid-template-columns: 1fr; margin-top: 1.1rem;">
+                    <div class="video-item" style="margin-top: 1rem;">
                         <div class="video-wrapper">
                             <iframe src="https://drive.google.com/file/d/1n7arNYq-6KWR_JfKElr1sUoLkEJAaNJ_/preview" title="Recruiting Persona Onboarding Demo" allow="autoplay; fullscreen" allowfullscreen></iframe>
                         </div>
                         <div>
-                            <div class="video-title">Persona-Tailored Onboarding: Recruiting Workflows</div>
-                            <p class="video-desc">Role-specific activation video demonstrating personalized candidate outreach, calendar slot formatting, conditional logic, and shared team libraries.</p>
+                            <div class="video-title">Verticalized Use Case: Recruiting Workflows</div>
+                            <p class="video-desc">Persona-specific enablement asset demonstrating high-velocity candidate outreach, interview scheduling snippets, and shared team templates.</p>
                         </div>
                     </div>
                 </div>
@@ -540,35 +617,50 @@
 
             <!-- SAMPLE 04: MOBILE APP VOICEOVER VIDEOS -->
             <div class="card" id="mobile-videos">
-                <div class="company">Sample 04 • Mobile Product Marketing &amp; Voiceover</div>
-                <div class="role">Android App Voiceover &amp; Feature Walkthroughs</div>
-                <p class="card-desc">Scripted, voiced, and edited mobile product walkthroughs highlighting cross-device workflows, on-the-go productivity, and core Android app activation moments.</p>
+                <div class="company">System 04 • Multi-Platform Adoption & Mobile GTM</div>
+                <div class="role">Cross-Device Activation & Android GTM Walkthrough</div>
+                <p class="card-desc">Guided mobile product enablement designed to drive cross-platform adoption among desktop users, reinforcing sticky multi-device habits that correlate with higher retention.</p>
+                <div class="impact-strip">
+                    <div><strong>Strategic Thesis:</strong> Multi-platform users exhibit significantly lower churn; activating mobile workflows within the first 14 days strengthens account stickiness.</div>
+                    <div><strong>Channel Deployment:</strong> Deployed across in-app prompts, mobile onboarding emails, and app store acquisition campaigns.</div>
+                </div>
                 <div class="tag-row">
-                    <span class="skill-pill">Voiceover Scripting</span>
+                    <span class="skill-pill">Cross-Platform Retention</span>
                     <span class="skill-pill">Mobile App GTM</span>
-                    <span class="skill-pill">Cross-Platform Activation</span>
-                    <span class="skill-pill">Video Production</span>
+                    <span class="skill-pill">Multi-Device Adoption</span>
+                    <span class="skill-pill">Lifecycle Enablement</span>
                 </div>
 
                 <div class="video-grid">
-                    <div class="video-item" style="grid-template-columns: 1fr;">
+                    <div class="video-item">
                         <div class="video-wrapper">
                             <iframe src="https://drive.google.com/file/d/1iLqtP2bC0RsrQqJTjO3EDkNSuCQbiqCP/preview" title="Android App Voiceover Walkthrough" allow="autoplay; fullscreen" allowfullscreen></iframe>
                         </div>
                         <div>
-                            <div class="video-title">Android App Experience: Voiceover Walkthrough</div>
-                            <p class="video-desc">Guided mobile walkthrough showcasing setup, intuitive gesture/keyboard workflows, and seamless cross-device sync for Android users.</p>
+                            <div class="video-title">Android Experience: Guided Activation Walkthrough</div>
+                            <p class="video-desc">End-to-end mobile onboarding walkthrough highlighting rapid setup, keyboard shortcut recall, and seamless cross-device sync.</p>
                         </div>
                     </div>
                 </div>
             </div>
 
         </div>
+
+        <div class="cta-banner">
+            <div>
+                <h2>Want to walk through the metrics or architecture behind these systems?</h2>
+                <p>Happy to share live dashboards, experimentation logs, and GTM playbooks in a conversation.</p>
+            </div>
+            <div class="cta-actions">
+                <a href="/#contact" class="btn" onclick="trackClick('Samples CTA: Contact')">Get in Touch</a>
+                <a href="/" class="btn" style="background: var(--surface-subtle); color: var(--text-heading); border: 1px solid var(--border);" onclick="trackClick('Samples CTA: Home')">Back to Executive Overview</a>
+            </div>
+        </div>
     </section>
 </div>
 
 <footer>
-    <p>© <span id="current-year"></span> Lucas Leung &nbsp;•&nbsp; <a href="/" style="color: #60a5fa; text-decoration: none;">Back to Portfolio Home</a></p>
+    <p>© <span id="current-year"></span> Lucas Leung • <a href="/" style="color: #60a5fa; text-decoration: none;">Back to Portfolio Home</a></p>
 </footer>
 
 <script>
@@ -577,9 +669,13 @@
     document.querySelectorAll('.sample-tab[data-arch]').forEach(tab => {
         tab.addEventListener('click', () => {
             const target = tab.dataset.arch;
-            document.querySelectorAll('.sample-tab[data-arch]').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.sample-tab[data-arch]').forEach(t => {
+                t.classList.remove('active');
+                t.setAttribute('aria-selected', 'false');
+            });
             document.querySelectorAll('#work-samples .card:first-child .sample-pane').forEach(p => p.classList.remove('active'));
             tab.classList.add('active');
+            tab.setAttribute('aria-selected', 'true');
             const pane = document.getElementById('arch-' + target);
             if (pane) pane.classList.add('active');
             trackClick('Architecture Tab: ' + target);
@@ -589,9 +685,13 @@
     document.querySelectorAll('.sample-tab[data-video]').forEach(tab => {
         tab.addEventListener('click', () => {
             const target = tab.dataset.video;
-            document.querySelectorAll('.sample-tab[data-video]').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.sample-tab[data-video]').forEach(t => {
+                t.classList.remove('active');
+                t.setAttribute('aria-selected', 'false');
+            });
             document.querySelectorAll('#demo-videos .sample-pane').forEach(p => p.classList.remove('active'));
             tab.classList.add('active');
+            tab.setAttribute('aria-selected', 'true');
             const pane = document.getElementById('video-' + target);
             if (pane) pane.classList.add('active');
             trackClick('Demo Video Tab: ' + target);
