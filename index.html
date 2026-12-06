@@ -45,13 +45,13 @@
         window.history.replaceState(
           null,
           '',
-          window.location.pathname.replace(/index\.html\$/, '') + window.location.search + window.location.hash
+          window.location.pathname.replace(/index\.html$/, '') + window.location.search + window.location.hash
         );
       } else if (window.location.pathname.endsWith('.html')) {
         window.history.replaceState(
           null,
           '',
-          window.location.pathname.replace(/\.html\$/, '') + window.location.search + window.location.hash
+          window.location.pathname.replace(/\.html$/, '') + window.location.search + window.location.hash
         );
       }
     </script>
@@ -506,4 +506,297 @@
             align-items: center;
             gap: 0.5rem;
             background: var(--surface-subtle);
-            border: 1px solid
+            border: 1px solid var(--border);
+            color: var(--text-heading);
+            text-decoration: none;
+            padding: 0.72rem 1.3rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            transition: all 0.2s ease;
+        }
+        .contact-chip:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-card);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            background: #090d16;
+            color: #94a3b8;
+            font-size: 0.86rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        
+        @media (max-width: 768px) {
+            .date-tag { position: static; display: inline-block; margin-top: 10px; }
+            .role, .role-scope { max-width: 100%; }
+            .hero-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .pillars-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="nav-shell">
+    <nav id="global-nav">
+        <a href="/#summary" onclick="trackClick('Nav: Summary')">Summary</a>
+        <a href="/#experience" onclick="trackClick('Nav: Experience')">Experience</a>
+        <a href="/#leadership" onclick="trackClick('Nav: Leadership')">Leadership</a>
+        <a href="/#skills" onclick="trackClick('Nav: Skills')">Skills</a>
+        <a href="/samples" onclick="trackClick('Nav: Work Examples')">Work Examples</a>
+        <a href="/#contact" onclick="trackClick('Nav: Contact')">Contact</a>
+    </nav>
+</div>
+
+<script>
+    if (window.location.protocol.startsWith('http')) {
+        fetch('nav.html')
+            .then(response => {
+                if (!response.ok) throw new Error('Navigation file not found');
+                return response.text();
+            })
+            .then(data => {
+                if (data.trim()) {
+                    document.getElementById('global-nav').innerHTML = data;
+                }
+            })
+            .catch(() => {});
+    }
+</script>
+
+<header id="impact">
+    <div class="hero-inner">
+        <img src="lucasleung-headshot.png" alt="Lucas Leung" class="profile-img" onerror="this.src='https://placehold.co/272x272/1e293b/60a5fa?text=LL'">
+        <div>
+            <span class="hero-eyebrow">Vancouver, BC • Hybrid & Remote</span>
+        </div>
+        <h1>Lucas Leung</h1>
+        <p class="hero-subtitle">Growth, Lifecycle & Expansion Marketing Leader | B2B SaaS Revenue & Retention</p>
+
+        <div class="hero-actions">
+            <a href="/samples" class="btn-primary" onclick="trackClick('Hero: View Work Examples')">View Work Examples →</a>
+            <a href="#contact" class="btn-secondary" onclick="trackClick('Hero: Lets Connect')">Get in Touch</a>
+        </div>
+
+        <div class="hero-kpi-strip" aria-label="Key Performance Metrics">
+            <div class="hero-kpi">
+                <strong>+490%</strong>
+                <span>Webinar Lead Growth</span>
+            </div>
+            <div class="hero-kpi">
+                <strong>130%</strong>
+                <span>Segment Revenue Attainment</span>
+            </div>
+            <div class="hero-kpi">
+                <strong>+250%</strong>
+                <span>Closed-Won Pipeline Lift</span>
+            </div>
+            <div class="hero-kpi">
+                <strong>+10%</strong>
+                <span>Activation & ARR Lift</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <section id="summary">
+        <h2>Executive Summary</h2>
+        <div class="card">
+            <p style="font-size: 1.02rem; line-height: 1.75; margin: 0;">Revenue-focused marketing leader with 10+ years building full-funnel acquisition, lifecycle, and expansion engines across B2B SaaS and enterprise telecom. Across TextExpander, FreshBooks, Geotab, and TELUS, I have owned $300K+ GTM budgets, led cross-functional marketing pods and teams of up to 17, and consistently exceeded revenue targets by pairing behavioral segmentation, product telemetry, and intent-driven ABM. Whether architecting reverse-trial journeys that lift activation and ARR by 10% or scaling webinar and account-based programs that drive 250% closed-won growth, I specialize in turning customer data into predictable pipeline and net dollar retention.</p>
+        </div>
+    </section>
+
+    <section id="experience">
+        <h2>Professional Experience</h2>
+        
+        <!-- CURRENT ROLE: EXPANDED BY DEFAULT -->
+        <div class="card">
+            <span class="date-tag">Aug 2026 – Present</span>
+            <div class="company"><a href="https://www.textexpander.com" target="_blank" rel="noopener" onclick="trackClick('Company: TextExpander')">TextExpander</a></div>
+            <div class="role">Sr. Marketing Manager</div>
+            <p class="role-scope">Scope: Full-funnel demand generation, PLG lifecycle architecture, intent scoring, and multi-channel growth across SMB and Mid-Market.</p>
+            <ul>
+                <li><strong>Lifecycle & ARR Architecture:</strong> Rebuilt full-funnel reverse-trial and onboarding journeys in HubSpot to drive a <strong>10% lift in activation rates</strong>, and launched vertical-specific expansion journeys that increased <strong>SMB and Mid-Market ARR by 10%</strong>.</li>
+                <li><strong>Intent & Pipeline Operations:</strong> Engineered lead enrichment, intent scoring, and MQL models using Clay and Influ2 while resolving lead-to-trial-to-paid handoff friction with RevOps.</li>
+                <li><strong>Integrated Demand Generation:</strong> Own the multi-channel demand calendar across paid media, webinars, product demo videos, creator/UGC partnerships, and social channels (LinkedIn, X, Meta, Reddit) to drive trial starts and pipeline.</li>
+                <li><strong>Governance & AI Efficiency:</strong> Manage CASL compliance and deliverability standards while deploying AI workflows for campaign QA, copy iteration, and reporting dashboards tracking pipeline and funnel conversion.</li>
+            </ul>
+        </div>
+
+        <!-- PREVIOUS ROLES: SCANNABLE COMPANY TABS -->
+        <div class="exp-tabs-bar">
+            <span class="exp-tabs-label">Prior Leadership & Growth Roles</span>
+            <div class="exp-tabs" role="tablist" aria-label="Previous Companies">
+                <button type="button" class="exp-tab active" role="tab" aria-selected="true" data-tab="freshbooks">FreshBooks (2025–2026)</button>
+                <button type="button" class="exp-tab" role="tab" aria-selected="false" data-tab="geotab">Geotab (2024–2025)</button>
+                <button type="button" class="exp-tab" role="tab" aria-selected="false" data-tab="telus">TELUS (2016–2024)</button>
+            </div>
+        </div>
+
+        <!-- TAB PANEL: FRESHBOOKS -->
+        <div class="exp-panel active" id="panel-freshbooks" role="tabpanel">
+            <div class="card">
+                <span class="date-tag">Apr 2026 – Aug 2026</span>
+                <div class="company"><a href="https://www.freshbooks.com" target="_blank" rel="noopener" onclick="trackClick('Company: FreshBooks')">FreshBooks</a></div>
+                <div class="role">Sr. Manager, Expansion Marketing</div>
+                <p class="role-scope">Scope: Global customer expansion strategy, cross-sell monetization, and lifecycle governance across existing SaaS cohorts.</p>
+                <ul>
+                    <li><strong>Global Expansion Strategy:</strong> Led cross-sell and plan-upgrade initiatives focused on bookkeeping and multi-tier expansion across global customer segments.</li>
+                    <li><strong>Marketing Ops & Governance:</strong> Partnered with Marketing Ops to eliminate deployment bottlenecks, improve sender deliverability, and establish a prioritized customer communication calendar.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <span class="date-tag">2025 – Apr 2026</span>
+                <div class="company"><a href="https://www.freshbooks.com" target="_blank" rel="noopener" onclick="trackClick('Company: FreshBooks')">FreshBooks</a></div>
+                <div class="role">Marketing Manager, Base Management</div>
+                <p class="role-scope">Scope: Customer retention, in-app/email lifecycle targeting, and webinar pipeline generation.</p>
+                <ul>
+                    <li><strong>Pipeline & Closed-Won Growth:</strong> Scaled targeted customer webinar programs to achieve a <strong>490% increase in leads</strong> and a <strong>250% increase in closed-won opportunities</strong>.</li>
+                    <li><strong>Retention & Base Monetization:</strong> Reduced downgrades and churn while driving a <strong>30% incremental lift in leads</strong> through revamped email and in-app behavioral targeting.</li>
+                    <li><strong>Operational Scale:</strong> Standardized post-campaign reporting playbooks across teams, improving campaign execution efficiency by <strong>50%</strong>.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- TAB PANEL: GEOTAB -->
+        <div class="exp-panel" id="panel-geotab" role="tabpanel">
+            <div class="card">
+                <span class="date-tag">2024 – 2025</span>
+                <div class="company"><a href="https://www.altitude.geotab.com" target="_blank" rel="noopener" onclick="trackClick('Company: Geotab')">Geotab</a></div>
+                <div class="role">Segment Campaign Manager (Altitude SaaS)</div>
+                <p class="role-scope">Scope: $300K segment GTM budget, account-based marketing (ABM), persona data architecture, and enterprise pipeline.</p>
+                <ul>
+                    <li><strong>Revenue & Pipeline Attainment:</strong> Managed a <strong>$300K GTM budget</strong> for the Altitude mobility data platform, achieving <strong>130% of revenue targets</strong> and scaling lead growth by <strong>250% YoY</strong>.</li>
+                    <li><strong>ABM & Data Enrichment Overhaul:</strong> Diagnosed persona title inaccuracies in ZoomInfo via LinkedIn verification, transitioned enrichment to Apollo, and integrated cookie and website search intent data to improve Salesforce CRM integrity by <strong>20%</strong>.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- TAB PANEL: TELUS -->
+        <div class="exp-panel" id="panel-telus" role="tabpanel">
+            <div class="card">
+                <span class="date-tag">2016 – 2024</span>
+                <div class="company"><a href="https://www.telus.com" target="_blank" rel="noopener" onclick="trackClick('Company: TELUS')">TELUS</a></div>
+                <div class="role">Marketing & Product Management</div>
+                <p class="role-scope">Scope: People leadership (17 direct reports), $273K GTM acquisition budget, and wireless retention optimization.</p>
+                <ul>
+                    <li><strong>People Leadership & Coaching:</strong> Managed and coached a team of <strong>17 specialists</strong>, driving a <strong>10% improvement in customer save rates</strong> through structured performance rhythms and playbook coaching.</li>
+                    <li><strong>GTM Budget & Acquisition:</strong> Directed a <strong>$273K GTM acquisition budget</strong> for SmartHome Security, delivering <strong>120% of sales targets</strong>.</li>
+                    <li><strong>Lifecycle Retention:</strong> Optimized wireless customer journeys across base touchpoints, lifting retention conversion by <strong>10%</strong>.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="leadership">
+        <h2>Leadership Approach</h2>
+        <div class="pillars-grid">
+            <div class="pillar-box">
+                <span class="pillar-tag">01 / Revenue Alignment</span>
+                <strong>Pipeline & NRR First</strong>
+                <p>Marketing is measured by closed-won revenue, activation velocity, and net dollar retention, not vanity send volume or unvetted MQLs.</p>
+            </div>
+            <div class="pillar-box">
+                <span class="pillar-tag">02 / Operating Rhythm</span>
+                <strong>Scalable Systems & AI</strong>
+                <p>Clear WBR/QBR scorecards, clean CRM handoffs, and AI-assisted QA workflows remove bottlenecks so teams spend time on strategy and creative.</p>
+            </div>
+            <div class="pillar-box">
+                <span class="pillar-tag">03 / Team Development</span>
+                <strong>High-Trust Coaching</strong>
+                <p>Having led teams of up to 17, I pair clear ownership and documented playbooks with hands-on coaching that turns specialists into strategic owners.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section id="skills">
+        <h2>Strategic & Technical Stack</h2>
+        <div class="card">
+            <div class="skills-grid">
+                <div>
+                    <span class="skill-group-title">Platforms & MarTech</span>
+                    <div class="pill-cloud">
+                        <span class="skill-pill">HubSpot</span>
+                        <span class="skill-pill">Salesforce Marketing Cloud</span>
+                        <span class="skill-pill">Salesforce Lightning</span>
+                        <span class="skill-pill">Clay</span>
+                        <span class="skill-pill">Apollo</span>
+                        <span class="skill-pill">Influ2</span>
+                        <span class="skill-pill">Pendo</span>
+                        <span class="skill-pill">GA4</span>
+                        <span class="skill-pill">Looker</span>
+                        <span class="skill-pill">WordPress</span>
+                    </div>
+                </div>
+                <div>
+                    <span class="skill-group-title">Marketing Ops & AI</span>
+                    <div class="pill-cloud">
+                        <span class="skill-pill">AI Workflow Automation</span>
+                        <span class="skill-pill">Lifecycle Architecture</span>
+                        <span class="skill-pill">Intent & MQL Scoring</span>
+                        <span class="skill-pill">A/B Testing & Experimentation</span>
+                        <span class="skill-pill">Lead Routing & Enrichment</span>
+                        <span class="skill-pill">CASL & Deliverability</span>
+                    </div>
+                </div>
+                <div>
+                    <span class="skill-group-title">Growth & Executive Strategy</span>
+                    <div class="pill-cloud">
+                        <span class="skill-pill">GTM & Budget Ownership</span>
+                        <span class="skill-pill">Cross-Sell & Expansion ARR</span>
+                        <span class="skill-pill">ABM Strategy</span>
+                        <span class="skill-pill">Reverse-Trial Funnels</span>
+                        <span class="skill-pill">WBR / QBR Reporting</span>
+                        <span class="skill-pill">SQL & Cohort Analysis</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="contact-card">
+            <h2 style="border-left: none; padding-left: 0; margin-bottom: 0.6rem;">Let's Connect</h2>
+            <p style="max-width: 540px; margin: 0 auto; color: var(--text-muted);">Open to Manager and Director of Marketing opportunities (hybrid in Vancouver or remote across Canada) focused on growth, lifecycle, and customer expansion.</p>
+            <div class="contact-links">
+                <a href="mailto:lucas@lucasleung.me" class="contact-chip" onclick="trackClick('Contact: Email')">✉ lucas@lucasleung.me</a>
+                <a href="https://www.linkedin.com/in/lucastaylorleung/" target="_blank" rel="noopener" class="contact-chip" onclick="trackClick('Contact: LinkedIn')">in /lucastaylorleung</a>
+                <a href="/samples" class="contact-chip" onclick="trackClick('Contact: Work Examples')">View Work Examples →</a>
+            </div>
+        </div>
+    </section>
+</div>
+
+<footer>
+    <p>© <span id="current-year"></span> Lucas Leung • Vancouver, BC</p>
+</footer>
+
+<script>
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    document.querySelectorAll('.exp-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            const target = tab.dataset.tab;
+            document.querySelectorAll('.exp-tab').forEach(t => {
+                t.classList.remove('active');
+                t.setAttribute('aria-selected', 'false');
+            });
+            document.querySelectorAll('.exp-panel').forEach(p => p.classList.remove('active'));
+
+            tab.classList.add('active');
+            tab.setAttribute('aria-selected', 'true');
+            const panel = document.getElementById('panel-' + target);
+            if (panel) panel.classList.add('active');
+            trackClick('Experience Tab: ' + target);
+        });
+    });
+</script>
+    
+</body>
+</html>
